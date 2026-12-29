@@ -70,8 +70,14 @@ def test_drawing_without_text_warns_instead_of_reporting_no_change():
 def test_text_layer_that_lies_is_caught():
     """Same text on both sheets, but the visible number differs (seen with remapped fonts)."""
     texts = [(50, 300, "20 ±0.1"), (200, 300, "35 ±0.1"), (350, 300, "50 ±0.1"), (50, 200, "Ø12 H7")]
-    cover = lambda c: (c.setFillGray(1), c.rect(200, 297, 12, 12, stroke=0, fill=1),
-                       c.setFillGray(0), c.setLineWidth(2), c.line(202, 298, 210, 307))  # fmt: skip
+
+    def cover(c):
+        c.setFillGray(1)
+        c.rect(200, 297, 12, 12, stroke=0, fill=1)
+        c.setFillGray(0)
+        c.setLineWidth(2)
+        c.line(202, 298, 210, 307)
+
     old, new = pdf(texts), pdf(texts, draw=cover)
     report = compare_pdfs(old, new, render_grey(old), render_grey(new))
     assert [i.new.spec for i in report.items if i.action == "review"] == ["35 ±0.1"]

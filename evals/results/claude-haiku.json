@@ -1,0 +1,9 @@
+{
+ "model": "haiku",
+ "pairs": 40,
+ "changes": 82,
+ "found": 81,
+ "missed": 1,
+ "extra": 5,
+ "pairs_with_miss": 1
+}

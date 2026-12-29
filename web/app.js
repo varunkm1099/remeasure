@@ -55,7 +55,7 @@ function renderCounts() {
     b.type = "button";
     b.setAttribute("aria-pressed", state.group === g);
     b.append(el("b", "", state.entries.filter((e) => e.group === g).length), document.createTextNode(t("c_" + g)));
-    b.onclick = () => { state.group = g; state.selected = null; render(); fit(); };
+    b.onclick = () => { state.group = g; state.selected = null; render(); };
     return b;
   }));
 }
@@ -147,12 +147,19 @@ function zoom(f, cx, cy, glide) {
   cam.k = k;
   place(glide);
 }
-function lookAt(bbox) {
+// First view: the area that holds the callouts, not the empty part of the sheet.
+function fitContent() {
+  const all = state.entries.map((e) => e.item && e[state.rev]).filter((x) => x && x.page === state.page).map((x) => x.bbox);
+  if (all.length < 3) return fit(false);
+  const edge = (k, f) => f(...all.map((b) => b[k]));
+  lookAt([edge(0, Math.min), edge(1, Math.min), edge(2, Math.max), edge(3, Math.max)], 50, 40, false);
+}
+function lookAt(bbox, mx = 260, my = 190, glide = true) {
   const v = $("view").getBoundingClientRect();
-  cam.k = Math.min(3.2, v.width / (bbox[2] - bbox[0] + 260), v.height / (bbox[3] - bbox[1] + 190));
+  cam.k = Math.min(3.2, v.width / (bbox[2] - bbox[0] + mx), v.height / (bbox[3] - bbox[1] + my));
   cam.x = v.width / 2 - ((bbox[0] + bbox[2]) / 2) * cam.k;
   cam.y = v.height / 2 - ((bbox[1] + bbox[3]) / 2) * cam.k;
-  place(true);
+  place(glide);
 }
 
 function renderSheet() {
@@ -323,7 +330,7 @@ function show(report, images, demo) {
   state.group = GROUPS.find((g) => state.entries.some((e) => e.group === g)) || "carry";
   renderTexts();
   render();
-  fit(false);
+  fitContent();
 }
 
 async function showDemo() {
@@ -400,7 +407,7 @@ view.addEventListener("pointermove", (e) => {
   fingers.set(e.pointerId, [e.clientX, e.clientY]);
 });
 for (const type of ["pointerup", "pointercancel", "pointerleave"]) view.addEventListener(type, (e) => fingers.delete(e.pointerId));
-addEventListener("resize", () => state.report && fit(false));
+addEventListener("resize", () => state.report && fitContent());
 
 renderTexts();
 showDemo();

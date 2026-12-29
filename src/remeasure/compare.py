@@ -55,6 +55,8 @@ class Report:
 
 def classify(a: Characteristic, b: Characteristic) -> tuple[str, list[str]]:
     """(change, reasons). Reasons are codes, so that the interface can translate them."""
+    if a.kind == b.kind == "thread" and a.symbol != b.symbol:
+        return "nominal", ["nominal"]
     if a.kind != b.kind or a.symbol != b.symbol:
         return "requirement", ["type"]
     limits_known = None not in (a.lower, a.upper, b.lower, b.upper)

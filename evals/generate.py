@@ -755,7 +755,7 @@ def mutate(part: Part, kind: str, rng: random.Random, taken: set[str]) -> list[T
         key = choose(lambda r: r.kind == "gdt" and r.datums)
         if not key:
             return None
-        reqs[key].datums = {"A": "B", "A B": "A C", "A B C": "A B", "A-B": "A"}[reqs[key].datums]
+        reqs[key].datums = {"A": "B", "B": "A", "A B": "A C", "A B C": "A B", "A-B": "A"}[reqs[key].datums]
         return done(key)
     if kind == "gdt_value":
         key = choose(lambda r: r.kind in ("gdt", "rough"))
