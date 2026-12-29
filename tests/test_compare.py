@@ -116,6 +116,8 @@ def test_results_file_formats():
     assert read_results("balloon,requirement,value\n3,Ø5,5.01") == {3: ["5.01"]}
     assert read_results("Nr;Wert\n3;5,01\n4;1,2|1,3") == {3: ["5.01"], 4: ["1.2", "1.3"]}
     assert read_results("7\t5.0") == {7: ["5.0"]}
+    # a template that is only partly filled in must not take the requirement for a value
+    assert read_results("\ufeffballoon,requirement,value\n1,Ø40 H8,\n2,20 ±0.1,20.03") == {1: [], 2: ["20.03"]}
 
 
 def test_assignment_is_optimal():

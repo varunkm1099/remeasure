@@ -62,6 +62,7 @@ function renderCounts() {
 
 function change(from, to) {
   const spec = el("span", "spec");
+  spec.translate = false;
   if (from && to && from !== to) spec.append(el("s", "", from), document.createTextNode(" → " + to));
   else spec.append(document.createTextNode(to || from));
   return spec;

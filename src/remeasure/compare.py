@@ -108,13 +108,15 @@ def read_results(text: str) -> dict[int, list[str]]:
     out: dict[int, list[str]] = {}
     first = next((ln for ln in text.splitlines() if ln.strip()), "")
     delimiter = "\t" if "\t" in first else ";" if ";" in first and "," not in first.split(";")[0] else ","
+    column = -1  # without a header the last cell of a row is the value
     for row in csv.reader(io.StringIO(text), delimiter=delimiter):
-        if len(row) < 2 or not row[0].strip().isdigit():
+        cells = [c.strip() for c in row]
+        if not cells or not cells[0].isdigit():
+            if not out and any(cells):  # header: the last named column, which may be blank further down
+                column = max(k for k, c in enumerate(cells) if c)
             continue
-        # The last filled column holds the value; the exported template has the requirement in between.
-        cell = next((c for c in reversed(row[1:]) if c.strip()), "")
-        values = [v.strip().replace(",", ".") for v in cell.replace("|", ";").split(";") if v.strip()]
-        out[int(row[0])] = values
+        cell = cells[column] if 0 < column < len(cells) or (column < 0 and len(cells) > 1) else ""
+        out[int(cells[0])] = [v.strip().replace(",", ".") for v in cell.replace("|", ";").split(";") if v.strip()]
     return out
 
 

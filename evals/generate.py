@@ -654,7 +654,7 @@ def render(part: Part, style: Style) -> tuple[bytes, dict[str, Placed]]:
     for i in range(6):
         for x in (16, w - 23):
             pen.text(x, 28 + (i + 0.5) * (h - 56) / 6, "ABCDEF"[5 - i], 8)
-    bx, by, bw = w - 28 - 400, 28, 400
+    bx, by = w - 28 - 400, 28
     rows = [
         [("Title", f"{part.family.capitalize()} (synthetic)"), ("Rev.", part.rev)],
         [("Material", part.material), ("Scale", "1:1")],
