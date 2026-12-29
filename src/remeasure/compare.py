@@ -103,6 +103,9 @@ def stock_check(new: Characteristic, values: list[str], reasons: list[str]) -> s
     return "ok" if all(new.lower <= n <= new.upper for n in numbers) else "fails"
 
 
+_VALUE_NAMES = {"value", "values", "measured", "result", "wert", "messwert", "istwert", "ist"}
+
+
 def read_results(text: str) -> dict[int, list[str]]:
     """Results as CSV: balloon, value[; value...]. Decimal comma and semicolon files work too."""
     out: dict[int, list[str]] = {}
@@ -113,7 +116,8 @@ def read_results(text: str) -> dict[int, list[str]]:
         cells = [c.strip() for c in row]
         if not cells or not cells[0].isdigit():
             if not out and any(cells):  # header: the last named column, which may be blank further down
-                column = max(k for k, c in enumerate(cells) if c)
+                named = [k for k, c in enumerate(cells) if c.lower() in _VALUE_NAMES]
+                column = named[0] if named else max(k for k, c in enumerate(cells) if c)
             continue
         cell = cells[column] if 0 < column < len(cells) or (column < 0 and len(cells) > 1) else ""
         out[int(cells[0])] = [v.strip().replace(",", ".") for v in cell.replace("|", ";").split(";") if v.strip()]

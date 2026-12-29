@@ -255,6 +255,7 @@ function engine() {
 const call = (msg, transfer = []) => new Promise((resolve, reject) => { waiting = { resolve, reject }; engine().postMessage(msg, transfer); });
 
 function status(text, bad) {
+  document.querySelector(".bench").inert = !!text; // while files are loading or broken, the old result must not pass for theirs
   $("status").hidden = !text;
   $("status").textContent = text || "";
   $("status").classList.toggle("bad", !!bad);
@@ -353,8 +354,10 @@ function take(slot, file) {
 
 // ---- export ----------------------------------------------------------------------------------------
 function save(name, rows) {
-  const cell = (v) => { let s = String(v ?? ""); if (/^[=@]/.test(s)) s = "'" + s; return /[",\n;]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s; };
-  const blob = new Blob(["\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\r\n")], { type: "text/csv" });
+  // German Excel separates with semicolons and reads 13.9 as a date, so numbers get a decimal comma there.
+  const number = /^[+-]?\d+(\.\d+)?(; [+-]?\d+(\.\d+)?)*$/;
+  const cell = (v) => { let s = String(v ?? ""); if (number.test(s)) { if (lang === "de") s = s.replaceAll(".", ","); } else if (/^[=@+\-\t]/.test(s)) s = "'" + s; return /[",\n;]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s; };
+  const blob = new Blob(["\ufeff" + rows.map((r) => r.map(cell).join(lang === "de" ? ";" : ",")).join("\r\n")], { type: "text/csv" });
   const a = el("a");
   a.href = URL.createObjectURL(blob);
   a.download = name;
@@ -362,11 +365,11 @@ function save(name, rows) {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 $("csv").onclick = () => save("remeasure.csv", [
-  ["balloon", "group", "old", "new", "lower limit", "upper limit", "change", "measured", "existing part"],
-  ...state.entries.filter((e) => e.item).map(({ item: i }) => [i.balloon, t("c_" + i.action), i.old?.spec, i.new?.spec, i.new?.limits?.[0], i.new?.limits?.[1], t("ch_" + i.change), i.measured.join("; "), i.stock]),
-  ...state.entries.filter((e) => !e.item).map((e) => ["", t("c_review"), e.note?.old?.text, e.note?.new?.text, "", "", e.region ? t("region") : e.title ? t("titleblock") : t("note"), "", ""]),
+  T[lang].csv_head,
+  ...state.entries.filter((e) => e.item).map(({ item: i }) => [i.balloon, t("c_" + i.action), i.old?.spec, i.new?.spec, i.new?.limits?.[0], i.new?.limits?.[1], t("ch_" + i.change), i.measured.join("; "), i.stock === "n/a" ? "" : t("csv_" + i.stock)]),
+  ...state.entries.filter((e) => !e.item).map((e) => ["", t("c_review"), ...["old", "new"].map((k) => (e.title || [e.note]).map((n) => n?.[k]?.text).filter(Boolean).join(" | ")), "", "", e.region ? t("region") : e.title ? t("titleblock") : t("note"), "", ""]),
 ]);
-$("template").onclick = () => save("measured-values.csv", [["balloon", "requirement", "value"], ...state.report.items.filter((i) => i.old).map((i) => [i.balloon, i.old.spec, i.measured.join("; ")])]);
+$("template").onclick = () => save("measured-values.csv", [T[lang].csv_template, ...state.report.items.filter((i) => i.old).map((i) => [i.balloon, i.old.spec, i.measured.join("; ")])]);
 
 // ---- events ----------------------------------------------------------------------------------------
 $("lang").onclick = () => { lang = lang === "de" ? "en" : "de"; localStorage.setItem("lang", lang); renderTexts(); render(); };

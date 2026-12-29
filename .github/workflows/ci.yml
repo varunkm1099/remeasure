@@ -17,8 +17,22 @@ jobs:
       - run: pytest -q
       # A small part of the evaluation. It fails if any change goes unnoticed.
       - run: python -m evals.gate
+  install:  # what a user gets: only the published dependencies, and the command from the README
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: python -m venv /tmp/user && /tmp/user/bin/pip install ".[cli]"
+      - run: pip install -e ".[dev]" && python -c "from pathlib import Path; from evals.demo import build; build(Path('/tmp/demo'))"
+      - run: |
+          cd /tmp/demo
+          printf 'balloon,value\n10,40.031\n' > measured.csv
+          /tmp/user/bin/remeasure revA.pdf revB.pdf --results measured.csv --csv plan.csv | tee out.txt
+          grep -q "8 to verify, 3 to check by eye, 1 retired, 13 carried over" out.txt
+          grep -q "40.031,fails" plan.csv
   site:
-    needs: test
+    needs: [test, install]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write, contents: read }

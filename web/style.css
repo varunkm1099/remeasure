@@ -107,7 +107,13 @@ footer { margin-top: 72px; padding-block: 24px; border-top: 1px solid var(--line
   .files { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .view { height: 56vh; }
 }
+.bench[inert] { opacity: .25; }
 @media (max-width: 620px) {
+  #table th:nth-child(2), #table td:nth-child(2), #table th:last-child, #table td:last-child { display: none; }
+  #table { font-size: 14px; table-layout: fixed; }
+  #table th, #table td { padding: 8px 4px; hyphens: auto; overflow-wrap: break-word; }
+  #table thead th { font-size: 12px; }
+  #table th:first-child { width: 37%; }
   nav a[href^="#"] { display: none; }
   .files, .steps { grid-template-columns: minmax(0, 1fr); }
   .counts button { font-size: 12px; }
