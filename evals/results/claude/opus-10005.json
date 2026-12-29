@@ -1,0 +1,17 @@
+[
+ {
+  "old": "M10-6H",
+  "new": "M6x0.75-6H",
+  "what": "Thread callout on right shaft end face changed (size and pitch)"
+ },
+ {
+  "old": "1. Edges ISO 13715",
+  "new": "1. Edges ISO 13715 (after coating)",
+  "what": "Note 1 changed: edge condition now applies after coating"
+ },
+ {
+  "old": "42CrMo4 +QT",
+  "new": "1.4404",
+  "what": "Material changed"
+ }
+]

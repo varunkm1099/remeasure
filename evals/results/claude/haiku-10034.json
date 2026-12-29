@@ -1,0 +1,22 @@
+[
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-cK",
+  "what": "General tolerance class changed from m (medium) to c (coarse); K unchanged"
+ },
+ {
+  "old": "35 ±0.1",
+  "new": "35 ±0.05",
+  "what": "Linear tolerance on 35 dimension tightened from ±0.1 to ±0.05"
+ },
+ {
+  "old": "M8-6H",
+  "new": "M6x0.75-6H",
+  "what": "Thread changed from M8 to M6x0.75, tolerance class 6H unchanged"
+ },
+ {
+  "old": null,
+  "new": "Small circular hole in Ø22 h6 shaft (no size or position callout)",
+  "what": "Hole feature added to part geometry"
+ }
+]

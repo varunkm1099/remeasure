@@ -19,8 +19,8 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 FONTS = Path(__file__).parent / "fonts"
-FALLBACK = ("NotoSansSymbols-Regular", "NotoSansSymbols2-Regular")  # GD&T symbols missing in DejaVu
-for _name in ("DejaVuSans", "DejaVuSansCondensed", "DejaVuSansMono", *FALLBACK):
+FALLBACK = ("NotoSansSymbols-Regular", "NotoSansSymbols2-Regular", "DejaVuSans")  # GD&T symbols missing in DejaVu
+for _name in ("DejaVuSansCondensed", "DejaVuSansMono", "Arimo", *FALLBACK):
     pdfmetrics.registerFont(TTFont(_name, str(FONTS / f"{_name}.ttf")))
 
 
@@ -389,7 +389,7 @@ def draw_plate(pen: Pen):
     pen.dim_h("edge", 0, e, 0, -52)
     pen.dim_v("slot_l", cy - sl / 2, cy + sl / 2, L, L + 30)
     pen.leader(["hole", "hole_pos"], (L - e + 4, W - e + 4), (L + 34, W + 40))
-    pen.leader(["bore", "bore_pos"], (cx + 0.7 * p["bore"] * k / 2, cy - 0.7 * p["bore"] * k / 2), (L + 60, 22))
+    pen.leader(["bore", "bore_pos", "perp"], (cx + 0.7 * p["bore"] * k / 2, cy - 0.7 * p["bore"] * k / 2), (L + 60, 22))
     pen.leader(["thread"], (cx - tx * 0.62 - 5, cy + 5), (-76, W + 20), right=False)
     pen.leader(["corner"], (rc * 0.3, rc * 0.3), (-76, -34), right=False)
     pen.leader(["slot_w"], (L - e - sl * 0.2 + sw / 2, cy + 5), (L + 60, cy + 38))
@@ -548,7 +548,76 @@ def draw_bracket(pen: Pen):
     pen.dim_v("rib", dp / 2 - rb, dp / 2 + rb, B, B + 34)
 
 
-FAMILIES = {"plate": (plate, draw_plate), "shaft": (shaft, draw_shaft), "bracket": (bracket, draw_bracket)}
+def flange(rng) -> Part:
+    """Added after the bracket had been used to find a bug, to have an unseen family again."""
+    p = dict(
+        D=_pick(rng, 120, 130, 140), pcd=_pick(rng, 92, 96, 100), hub=_pick(rng, 58, 62, 64), bore=_pick(rng, 32, 36, 38),
+        bolt=_pick(rng, 9, 11), t=_pick(rng, 12, 14, 16), h=_pick(rng, 34, 38, 42), pilot=_pick(rng, 70, 74, 78),
+        step=_pick(rng, 2.5, 3, 4),
+    )  # fmt: skip
+    r = {
+        "D": Req("dim", sym="Ø", tol=("pm", 0.2)), "pcd": Req("dim", sym="Ø", tol=("basic",)),
+        "bolt": Req("dim", sym="Ø", count=6, tol=("dev", 0.15, 0)), "bolt_pos": Req("gdt", 0.25, text="⌖", zone="Ø", datums="A B"),
+        "bore": Req("dim", sym="Ø", tol=("fit", _pick(rng, "H7", "H8"))), "hub": Req("dim", sym="Ø"),
+        "pilot": Req("dim", sym="Ø", tol=("fit", _pick(rng, "h6", "g6"))), "t": Req("dim", tol=("pm", 0.1)), "h": Req("dim"),
+        "step": Req("dim", tol=("dev", 0, -0.1)), "face": Req("gdt", 0.05, text="⌰", datums="A"),
+        "perp": Req("gdt", 0.03, text="⊥", datums="B"), "fil": Req("dim", _pick(rng, 3, 4), sym="R"),
+        "ch": Req("chamfer", _pick(rng, 1, 2)), "ra": Req("rough", 1.6, text="Ra"), "rz": Req("rough", 25, text="Rz"),
+        "thread": Req("thread", count=3, text="M5-6H"), "draft": Req("dim", 30, deg="°", tol=("pm", 1)),
+    }  # fmt: skip
+    return Part("flange", p, r, notes=["Balance grade G 6.3", "Mark part number here"], material="EN-GJS-400-15")
+
+
+def draw_flange(pen: Pen):
+    p, r = pen.part.params, pen.part.reqs
+    k = 2.3
+    _sync(r, {q: p[q] for q in p})
+    R, rb, rh, bo, rp = (p[q] * k / 2 for q in ("D", "pcd", "hub", "bore", "pilot"))
+    pen.at("front", 330, 520)
+    pen.circle(0, 0, R)
+    pen.circle(0, 0, rh)
+    pen.circle(0, 0, bo)
+    pen.circle(0, 0, rb, 0.35, ([8, 2, 1.5, 2], 0))
+    pen.cross(0, 0, R + 10)
+    for i in range(6):
+        a = math.radians(60 * i + 30)
+        pen.circle(rb * math.cos(a), rb * math.sin(a), p["bolt"] * k / 2)
+    mid = (rh + bo) / 2
+    for i in range(3):
+        a = math.radians(120 * i + 90)
+        pen.circle(mid * math.cos(a), mid * math.sin(a), 4.5)
+    c30, s30 = math.cos(math.radians(30)), 0.5
+    pen.leader(["bolt", "bolt_pos"], (rb * c30 + 8, rb * s30 + 8), (R + 24, R - 20))
+    pen.leader(["pcd"], (-rb * 0.71, rb * 0.71), (-R - 20, R - 8), right=False)
+    pen.leader(["D"], (-R * 0.71, -R * 0.71), (-R - 14, -R + 6), right=False)
+    pen.leader(["thread"], (-2, mid + 4), (-R - 20, 40), right=False)
+    pen.leader(["hub"], (rh * 0.71, -rh * 0.71), (R + 24, -R + 30))
+    pen.at("cut", 760, 520)
+    t, h, st = p["t"] * k, p["h"] * k, p["step"] * k
+    for s in (1, -1):
+        pen.poly([(0, s * bo), (h, s * bo), (h, s * rh), (t, s * rh), (t, s * R), (0, s * R), (0, s * rp), (-st, s * rp),
+                  (-st, s * bo)], close=True)  # fmt: skip
+        y = bo + 5
+        while y < R - t:
+            if y > rh or y < rh - t:
+                pen.line(0, s * y, t, s * (y + t), 0.3)
+            y += 9
+    pen.line(-22, 0, h + 16, 0, 0.35, ([8, 2, 1.5, 2], 0))
+    pen.dim_v("bore", -bo, bo, h, h + 36)
+    pen.dim_v("pilot", -rp, rp, -st, -40)
+    pen.dim_h("t", 0, t, -R, -R - 28)
+    pen.dim_h("h", 0, h, -R, -R - 56)
+    pen.dim_h("step", -st, 0, R, R + 24)
+    pen.leader(["face"], (t, R - 12), (t + 60, R + 10))
+    pen.leader(["perp"], (0, -R + 14), (-60, -R - 6), right=False)
+    pen.leader(["fil"], (t, rh), (t + 74, rh + 40))
+    pen.leader(["ch"], (h, bo), (h + 66, bo - 6))
+    pen.leader(["ra"], (h, rh - 4), (h + 66, rh - 8))
+    pen.leader(["rz"], (t, -R + 20), (t + 70, -R + 6))
+    pen.leader(["draft"], (h - 8, -rh), (h + 60, -rh - 30))
+
+
+FAMILIES = {"flange": (flange, draw_flange), "plate": (plate, draw_plate), "shaft": (shaft, draw_shaft), "bracket": (bracket, draw_bracket)}
 
 
 def _sync(reqs, values):
@@ -607,7 +676,8 @@ def render(part: Part, style: Style) -> tuple[bytes, dict[str, Placed]]:
     FAMILIES[part.family][1](pen)
     if part.secret:
         view, x, y, r = part.secret
-        origin = {"plate": {"front": (170, 430)}, "shaft": {"side": (210, 540)}, "bracket": {"front": (640, 430)}}
+        origin = {"plate": {"front": (170, 430)}, "shaft": {"side": (210, 540)}, "bracket": {"front": (640, 430)},
+                  "flange": {"front": (330, 520)}}
         pen.at(view, *origin[part.family][view])
         pen.circle(x, y, r)
         pen.where["_secret"] = Placed(pen.ox + x, h - pen.oy - y, 2 * r, 2 * r)
@@ -653,8 +723,8 @@ def mutate(part: Part, kind: str, rng: random.Random, taken: set[str]) -> list[T
         r.tol = (r.tol[0], *(round(v * f, 3) for v in r.tol[1:]))
         return done(key)
     if kind == "nominal":
-        dependent = {"plate": {"px", "py"}, "shaft": {"total"}, "bracket": set()}[part.family]
-        if part.family != "bracket" and dependent & taken:
+        dependent = {"plate": {"px", "py"}, "shaft": {"total"}, "bracket": set(), "flange": set()}[part.family]
+        if part.family in ("plate", "shaft") and dependent & taken:
             return None
         key = choose(lambda r: r.kind == "dim" and not r.deg)
         if not key or key in dependent:
@@ -665,7 +735,7 @@ def mutate(part: Part, kind: str, rng: random.Random, taken: set[str]) -> list[T
         extra = {"L": "px", "W": "py", "edge": "px py", "l1": "total", "l2": "total", "l3": "total", "l4": "total"}
         part.params[key] = round(part.params[key] + rng.choice([-1, 1, 2, 0.5]), 3)
         out = done(key)
-        for other in extra.get(key, "").split() if part.family != "bracket" else []:
+        for other in extra.get(key, "").split() if part.family in ("plate", "shaft") else []:
             if other in reqs:
                 out += done(other)
         return out
@@ -676,7 +746,7 @@ def mutate(part: Part, kind: str, rng: random.Random, taken: set[str]) -> list[T
         reqs[key].tol = ("fit", NEXT_FIT[reqs[key].tol[1]])
         return done(key)
     if kind == "count":
-        key = "hole" if "hole" in free else None
+        key = next((k for k in ("hole",) if k in free), None)
         if not key:
             return None
         reqs[key].count = 6
@@ -709,14 +779,12 @@ def mutate(part: Part, kind: str, rng: random.Random, taken: set[str]) -> list[T
         part.general = rng.choice(["f", "c"])
         out = [Truth("general", "_General tolerances")]
         for key, r in reqs.items():
-            if r.kind == "dim" and r.tol is None and not r.deg and not (r.sym == "R" and part.general == "f"):
-                out += [Truth("general", key)]
-            elif r.kind == "chamfer" and part.general == "c":
+            if r.kind == "dim" and r.tol is None and not r.deg and not (r.sym == "R" and part.general == "f") or r.kind == "chamfer" and part.general == "c":
                 out += [Truth("general", key)]
         taken.update(t.key for t in out)
         return out
     if kind == "swap":
-        pairs = {"plate": ("slot_w", "rec_d"), "shaft": ("d1", "d4"), "bracket": ("B", "h1")}[part.family]
+        pairs = {"plate": ("slot_w", "rec_d"), "shaft": ("d1", "d4"), "bracket": ("B", "h1"), "flange": ("t", "h")}[part.family]
         a, b = pairs
         if a in taken or b in taken or a not in reqs or b not in reqs:
             return None
@@ -732,12 +800,20 @@ def mutate(part: Part, kind: str, rng: random.Random, taken: set[str]) -> list[T
         part.material = rng.choice(["EN AW-7075 T6", "1.4404", "C45E"])
         return [Truth("material", "_Material", text=part.material)]
     if kind == "geometry":
-        spots = {"plate": ("front", 60, 60, 5), "shaft": ("side", 30, 8, 4), "bracket": ("front", 30, 130, 6)}
+        spots = {"plate": ("front", 60, 60, 5), "shaft": ("side", 30, 8, 4), "bracket": ("front", 30, 130, 6),
+                 "flange": ("front", 20, -84, 5)}
         if part.secret:
             return None
         part.secret = spots[part.family]
         return [Truth("geometry", "_secret")]
     return None
+
+
+def _drawn(part: Part) -> Part:
+    """The part with nominal values filled in, as render() draws them."""
+    part = copy.deepcopy(part)
+    FAMILIES[part.family][1](Pen(part, Style()))
+    return part
 
 
 @dataclass
@@ -748,6 +824,19 @@ class Pair:
     truth: list[Truth]
     where_old: dict[str, Placed]
     where_new: dict[str, Placed]
+    labels_old: dict[str, str] = field(default_factory=dict)  # "nominal|tolerance", for judging prose answers
+    labels_new: dict[str, str] = field(default_factory=dict)
+
+
+def _label(r: Req, value: float) -> str:
+    parts = [r.text if r.kind == "thread" else f"{value:g}"]
+    if r.tol and r.tol[0] == "fit":
+        parts.append(r.tol[1])
+    elif r.tol and r.tol[0] in ("pm", "dev"):
+        parts += [f"{abs(v):g}" for v in r.tol[1:] if v]
+    if r.count > 1:
+        parts.append(f"{r.count}x")
+    return "|".join(parts + r.datums.split())
 
 
 def make_pair(seed: int, family: str | None = None, style: Style | None = None, kinds=None, n=None) -> Pair:
@@ -760,7 +849,7 @@ def make_pair(seed: int, family: str | None = None, style: Style | None = None, 
     old = FAMILIES[family][0](rng)
     new = copy.deepcopy(old)
     new.rev = "B"
-    views = {"plate": ["front", "section"], "shaft": ["side", "cut"], "bracket": ["side", "front", "top"]}[family]
+    views = {"plate": ["front", "section"], "shaft": ["side", "cut"], "bracket": ["side", "front", "top"], "flange": ["front", "cut"]}[family]
     for v in views:
         if rng.random() < 0.5:
             new.shifts[v] = (rng.uniform(-22, 22), rng.uniform(-14, 14))
@@ -768,6 +857,8 @@ def make_pair(seed: int, family: str | None = None, style: Style | None = None, 
     taken: set[str] = set()
     target = n if n is not None else rng.choice([0, 1, 1, 2, 3, 4])
     menu = list(kinds) if kinds else None
+    if menu and n is None:
+        target = len(menu)
     tries = 0
     while target and tries < 40:
         tries += 1
@@ -786,6 +877,8 @@ def make_pair(seed: int, family: str | None = None, style: Style | None = None, 
                 menu.pop(0)
                 if not menu:
                     break
+    # A second change of material replaces the first one; only the final text is a fact.
+    truth = [t for t in truth if t.key != "_Material" or t.text == new.material]
     # One callout is pushed aside without any change of meaning.
     still = [k for k in new.reqs if k not in taken and k in old.reqs]
     if still and rng.random() < 0.4:
@@ -794,7 +887,9 @@ def make_pair(seed: int, family: str | None = None, style: Style | None = None, 
     b, where_b = render(new, style)
     for t in truth:
         t.old, t.new = where_a.get(t.key), where_b.get(t.key)
-    return Pair(f"{family}-{seed}", a, b, truth, where_a, where_b)
+    labels = [{k: _label(r, r.nominal) for k, r in p.reqs.items()} for p in (_drawn(old), _drawn(new))]
+    return Pair(f"{family}-{seed}", a, b, truth, where_a, where_b, *labels)
 
 
+ARIAL_STYLE = Style(font="Arimo", size=9, comma=False, stacked=True)
 HELD_OUT_STYLE = replace(Style(), font="DejaVuSansMono", size=9, comma=True, stacked=True)

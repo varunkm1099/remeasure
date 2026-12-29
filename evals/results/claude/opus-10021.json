@@ -1,0 +1,12 @@
+[
+ {
+  "old": null,
+  "new": "16",
+  "what": "Added length dimension 16 for the Ø44 collar width (general tolerance applies; collar geometry unchanged)"
+ },
+ {
+  "old": "2. Centre holes permitted",
+  "new": "2. Centre holes permitted (after coating)",
+  "what": "Note 2 changed: '(after coating)' added"
+ }
+]

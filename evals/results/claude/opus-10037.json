@@ -1,0 +1,12 @@
+[
+ {
+  "old": "2x M5-6H",
+  "new": "2x M10x1-6H",
+  "what": "Thread changed from M5 to M10x1 fine pitch"
+ },
+ {
+  "old": "4x Ø6,6 +0,2/0",
+  "new": "6x Ø6,6 +0,2/0",
+  "what": "Hole count changed from 4 to 6; two holes added at mid-length, top and bottom rows"
+ }
+]

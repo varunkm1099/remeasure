@@ -1,0 +1,27 @@
+[
+ {
+  "old": "8 +0,1/0",
+  "new": "5 +0,1/0",
+  "what": "Slot width changed (slot geometry narrower)"
+ },
+ {
+  "old": "5 ±0,05",
+  "new": "8 ±0,05",
+  "what": "Counterbore Ø55 depth changed"
+ },
+ {
+  "old": null,
+  "new": "4x R5",
+  "what": "Corner radius dimension added"
+ },
+ {
+  "old": "EN AW-6082 T6",
+  "new": "C45E",
+  "what": "Material changed"
+ },
+ {
+  "old": null,
+  "new": null,
+  "what": "Small through-hole symbol (approx. Ø5, no dimension or callout) added in the plan view, lower left between the Ø11 hole and the centre bore"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "old": "4x Ø6,6 H11",
+  "new": "6x Ø6,6 H11",
+  "what": "hole count changed 4 to 6"
+ },
+ {
+  "old": null,
+  "new": "6x Ø6,6 H11",
+  "what": "two Ø6,6 H11 through holes added at mid-length on top and bottom edges (plate geometry changed)"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "old": "1. Edges ISO 13715",
+  "new": "1. Edges ISO 13715 (after coating)",
+  "what": "General note 1 adds 'after coating' qualifier"
+ },
+ {
+  "old": "↗ 0.02 A-B (on Ø50)",
+  "new": "↗ 0.02 A (on Ø50)",
+  "what": "Runout datum reference changed from A-B to A"
+ },
+ {
+  "old": "◎ Ø0.03 A (on Ø25 end)",
+  "new": "◎ Ø0.03 B (on Ø25 end)",
+  "what": "Concentricity datum changed from A to B; datum B is not defined as a feature on B"
+ },
+ {
+  "old": "≡ 0.05 A (keyway 8 N9)",
+  "new": "≡ 0.05 B (keyway 8 N9)",
+  "what": "Symmetry datum changed from A to B"
+ }
+]

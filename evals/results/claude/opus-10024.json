@@ -1,0 +1,12 @@
+[
+ {
+  "old": "2x M8x1-6H",
+  "new": "2x M12-6G",
+  "what": "Thread callout changed: size M8 to M12, fine pitch 1 to standard coarse pitch, tolerance class 6H to 6G"
+ },
+ {
+  "old": "1. Deburr all edges",
+  "new": "1. Deburr all edges, see ISO 9013",
+  "what": "Note 1 changed: reference to ISO 9013 added"
+ }
+]

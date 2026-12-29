@@ -1,0 +1,17 @@
+[
+ {
+  "old": null,
+  "new": "Ø25 g6 (left shaft diameter dimension)",
+  "what": "dimension added on left shaft end (Ø25 g6)"
+ },
+ {
+  "old": null,
+  "new": "2x R0.6",
+  "what": "radius note added at shoulder between left Ø25 and Ø32 section"
+ },
+ {
+  "old": "◎ Ø0.03 A",
+  "new": "◎ Ø0.03 B",
+  "what": "geometric tolerance datum reference changed from A to B"
+ }
+]

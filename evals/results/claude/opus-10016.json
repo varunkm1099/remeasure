@@ -1,0 +1,7 @@
+[
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-cK",
+  "what": "General tolerance class changed from medium (m) to coarse (c); affects untoleranced dimensions such as Ø50, 14, 40, R1.2 and 1.5x45°"
+ }
+]

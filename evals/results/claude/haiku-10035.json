@@ -1,0 +1,17 @@
+[
+ {
+  "old": "4x Ø6,6 +0,2/0",
+  "new": "6x Ø6,6 +0,2/0",
+  "what": "hole count changed from 4 to 6"
+ },
+ {
+  "old": null,
+  "new": "6x Ø6,6 +0,2/0",
+  "what": "added geometry: two Ø6,6 holes on the centreline at top and bottom of the Ø42 bore (position tolerance Ø0,2 A B C)"
+ },
+ {
+  "old": "1. Deburr all edges",
+  "new": "1. Deburr all edges (after coating)",
+  "what": "note 1 wording changed; deburr now after coating"
+ }
+]

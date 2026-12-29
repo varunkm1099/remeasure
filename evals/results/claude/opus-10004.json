@@ -1,0 +1,22 @@
+[
+ {
+  "old": "↗ 0.02 A-B",
+  "new": "↗ 0.02 A",
+  "what": "Circular runout on Ø50: datum reference changed from common datum A-B to A"
+ },
+ {
+  "old": "◎ Ø0.03 A",
+  "new": "◎ Ø0.03 B",
+  "what": "Concentricity on Ø25: datum reference changed from A to B (datum B is not identified on the drawing)"
+ },
+ {
+  "old": "⌯ 0.05 A",
+  "new": "⌯ 0.05 B",
+  "what": "Symmetry of 8 N9 keyway: datum reference changed from A to B (datum B is not identified on the drawing)"
+ },
+ {
+  "old": "1. Edges ISO 13715",
+  "new": "1. Edges ISO 13715 (after coating)",
+  "what": "Note 1 changed: edge condition now applies after coating"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "old": null,
+  "new": "Ø22 h6",
+  "what": "Diameter dimension with h6 fit added on left journal (datum A)"
+ },
+ {
+  "old": "◎ Ø0.03 A",
+  "new": "◎ Ø0.03 B",
+  "what": "Concentricity/coaxiality datum reference on Ø28 changed from A to B"
+ },
+ {
+  "old": "2. Centre holes permitted",
+  "new": "2. Centre holes permitted (after coating)",
+  "what": "Note 2 changed: 'after coating' added"
+ }
+]

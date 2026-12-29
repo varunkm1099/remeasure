@@ -1,0 +1,12 @@
+[
+ {
+  "old": "M12x1.5-6H",
+  "new": "M12-6G",
+  "what": "Thread changed: fine pitch 1.5 to standard coarse pitch, tolerance class 6H to 6G"
+ },
+ {
+  "old": "6 N9",
+  "new": "6 P9",
+  "what": "Keyway width fit changed from N9 to P9"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "old": "2x M6-6H",
+  "new": "2x M6x0.75-6H",
+  "what": "Thread changed from M6 coarse pitch to M6x0.75 fine pitch"
+ },
+ {
+  "old": "⌖ Ø0.2 A B C",
+  "new": null,
+  "what": "Position tolerance on the 4 corner holes removed"
+ },
+ {
+  "old": null,
+  "new": "4x Ø9",
+  "what": "Diameter and count callout for the corner holes added"
+ },
+ {
+  "old": "15 ±0.1",
+  "new": null,
+  "what": "Plate thickness dimension and tolerance removed"
+ }
+]

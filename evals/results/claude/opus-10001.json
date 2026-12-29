@@ -1,0 +1,17 @@
+[
+ {
+  "old": "2x R1",
+  "new": "2x R3",
+  "what": "Fillet radius at shaft shoulder changed from R1 to R3"
+ },
+ {
+  "old": "Ø25 -0,02/-0,053",
+  "new": "Ø25 -0,01/-0,026",
+  "what": "Tolerance limits on right-hand Ø25 journal changed"
+ },
+ {
+  "old": "◎ Ø0,03 A",
+  "new": null,
+  "what": "Concentricity/coaxiality tolerance to datum A on right-hand Ø25 journal removed"
+ }
+]

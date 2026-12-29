@@ -19,6 +19,7 @@ DARK, FAINT = 0.47, 0.84
 SCALE, MAX_PIXELS = 3.0, 24_000_000
 TILE, CELL = 36, 8
 MIN_PIXELS = 14
+VIEW_PIXELS = 1200  # a shift found in the pixels must explain a whole view, not one small circle
 
 
 def pick_scale(sizes) -> float:
@@ -126,7 +127,7 @@ class Explainer:
         spectrum = None
         for _ in range(limit):
             before = int(rest.sum())
-            if before < 150:
+            if before < VIEW_PIXELS:
                 return
             coarse = _blocks(rest, step).astype(np.float32)
             if spectrum is None:
@@ -142,7 +143,7 @@ class Explainer:
                 return
             made = self.layer(shift)
             after = self.residual(made)
-            if before - int(after.sum()) < max(100, 0.15 * before):
+            if before - int(after.sum()) < max(VIEW_PIXELS, 0.15 * before):
                 return
             self.add(shift, made)
             rest = after

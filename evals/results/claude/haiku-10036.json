@@ -1,0 +1,17 @@
+[
+ {
+  "old": "42CrMo4 +QT",
+  "new": "1.4404",
+  "what": "material changed"
+ },
+ {
+  "old": null,
+  "new": "Ø50",
+  "what": "dimension added on flange diameter (no size on A)"
+ },
+ {
+  "old": "◎ Ø0,03 A",
+  "new": "◎ Ø0,03 B",
+  "what": "datum reference of coaxiality/runout callout changed from A to B"
+ }
+]

@@ -1,0 +1,12 @@
+[
+ {
+  "old": "4x Ø6,6 +0,2/0",
+  "new": "6x Ø6,6 +0,2/0",
+  "what": "Hole count changed from 4 to 6; two Ø6,6 holes added on the vertical centreline of the bore, at top and bottom of the hole pattern (position tolerance Ø0,2 A B C applies to all 6)"
+ },
+ {
+  "old": "1. Deburr all edges",
+  "new": "1. Deburr all edges (after coating)",
+  "what": "Note 1 changed: deburring now specified after coating"
+ }
+]

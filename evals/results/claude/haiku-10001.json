@@ -1,0 +1,17 @@
+[
+ {
+  "old": "2x R1",
+  "new": "2x R3",
+  "what": "Fillet radius changed from R1 to R3 at the shoulder"
+ },
+ {
+  "old": "Ø25 -0,02 / -0,053 (right end, M10-6H shaft)",
+  "new": "Ø25 -0,01 / -0,026 (right end, M10-6H shaft)",
+  "what": "Tolerance band on the Ø25 right-end diameter tightened"
+ },
+ {
+  "old": "◎ Ø0,03 A (concentricity on Ø25 right end)",
+  "new": null,
+  "what": "Geometric tolerance removed"
+ }
+]

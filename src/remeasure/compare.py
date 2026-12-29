@@ -64,7 +64,7 @@ def classify(a: Characteristic, b: Characteristic) -> tuple[str, list[str]]:
         reasons.append("nominal")
     if a.count != b.count:
         reasons.append("count")
-    if a.detail != b.detail and not (a.source == b.source == "fit" and "nominal" in reasons):
+    if a.detail != b.detail and not (limits_known and "fit" in (a.source, b.source)):  # H8 -> H7 is a limit change
         reasons.append("datums" if a.kind == "gdt" else "detail")
     if (a.source == "basic") != (b.source == "basic"):
         reasons.append("type")

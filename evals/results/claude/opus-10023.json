@@ -1,0 +1,22 @@
+[
+ {
+  "old": "4x Ø6.6 +0.2/0",
+  "new": "6x Ø6.6 +0.2/0",
+  "what": "Hole count changed from 4 to 6; two holes added on the vertical centreline (top and bottom rows)"
+ },
+ {
+  "old": "2x M8x1-6H",
+  "new": "2x M12-6G",
+  "what": "Thread changed: size M8 to M12, fine pitch 1 to coarse pitch, tolerance class 6H to 6G"
+ },
+ {
+  "old": "48 ±0.1",
+  "new": null,
+  "what": "Thread hole spacing dimension removed; the two threaded holes are also drawn closer together on B"
+ },
+ {
+  "old": "80 (basic, boxed)",
+  "new": null,
+  "what": "Basic dimension for vertical hole spacing removed"
+ }
+]

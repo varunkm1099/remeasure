@@ -1,0 +1,17 @@
+[
+ {
+  "old": "Material: 42CrMo4 +QT",
+  "new": "Material: 1.4404",
+  "what": "material changed"
+ },
+ {
+  "old": "M10-6H",
+  "new": "M6x0.75-6H",
+  "what": "thread changed from M10 to M6x0.75, tolerance class 6H unchanged"
+ },
+ {
+  "old": "1. Edges ISO 13715",
+  "new": "1. Edges ISO 13715 (after coating)",
+  "what": "note 1 qualified with 'after coating'"
+ }
+]

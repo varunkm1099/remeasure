@@ -1,0 +1,12 @@
+[
+ {
+  "old": "35 ±0.1",
+  "new": "35 ±0.05",
+  "what": "linear tolerance tightened on 35 dimension"
+ },
+ {
+  "old": "◎ Ø0.03 A",
+  "new": "◎ Ø0.015 A",
+  "what": "coaxiality tolerance tightened from Ø0.03 to Ø0.015"
+ }
+]

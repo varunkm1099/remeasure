@@ -1,0 +1,32 @@
+[
+ {
+  "old": "160 ±0.2",
+  "new": "160.5 ±0.2",
+  "what": "Overall plate length changed"
+ },
+ {
+  "old": "136 (basic)",
+  "new": "136.5 (basic)",
+  "what": "Horizontal hole spacing (basic dimension) changed"
+ },
+ {
+  "old": "⌖ Ø0.2 A B C",
+  "new": "⌖ Ø0.2 A B",
+  "what": "Datum C removed from position tolerance of 4x Ø11 holes"
+ },
+ {
+  "old": "8 +0.1/0",
+  "new": "5 +0.1/0",
+  "what": "Slot width changed"
+ },
+ {
+  "old": "5 ±0.05",
+  "new": "8 ±0.05",
+  "what": "Counterbore Ø55 depth changed"
+ },
+ {
+  "old": "4x R5",
+  "new": null,
+  "what": "Corner radius callout removed (corners still drawn rounded)"
+ }
+]

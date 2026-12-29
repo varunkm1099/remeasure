@@ -1,0 +1,12 @@
+[
+ {
+  "old": "4x Ø6.6 H11 ⌖ | Ø0.2 | A | B | C",
+  "new": "4x Ø6.6 H11 ⌖ | Ø0.2 | A | B",
+  "what": "Position tolerance of 4x Ø6.6 H11 holes: tertiary datum C removed"
+ },
+ {
+  "old": "EN AW-6082 T6",
+  "new": "EN AW-7075 T6",
+  "what": "Material changed"
+ }
+]

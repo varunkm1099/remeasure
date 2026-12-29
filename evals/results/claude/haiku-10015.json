@@ -1,0 +1,32 @@
+[
+ {
+  "old": "160 ±0.2",
+  "new": "160.5 ±0.2",
+  "what": "overall length dimension changed"
+ },
+ {
+  "old": "136",
+  "new": "136.5",
+  "what": "hole spacing dimension changed"
+ },
+ {
+  "old": "4x Ø11 position tolerance Ø0.2 | A | B | C",
+  "new": "4x Ø11 position tolerance Ø0.2 | A | B",
+  "what": "datum C removed from position tolerance frame"
+ },
+ {
+  "old": "8 +0.1/0",
+  "new": "5 +0.1/0",
+  "what": "slot width tolerance dimension changed"
+ },
+ {
+  "old": "5 ±0.05",
+  "new": "8 ±0.05",
+  "what": "step height dimension changed (section)"
+ },
+ {
+  "old": "4x R5",
+  "new": null,
+  "what": "corner radius callout removed"
+ }
+]

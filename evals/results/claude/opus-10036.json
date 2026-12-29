@@ -1,0 +1,17 @@
+[
+ {
+  "old": null,
+  "new": "Ø50",
+  "what": "Collar diameter dimension added"
+ },
+ {
+  "old": "◎ Ø0,03 A",
+  "new": "◎ Ø0,03 B",
+  "what": "Concentricity/coaxiality datum reference on Ø28 changed from A to B"
+ },
+ {
+  "old": "42CrMo4 +QT",
+  "new": "1.4404",
+  "what": "Material changed"
+ }
+]

@@ -1,0 +1,22 @@
+[
+ {
+  "old": "Ø35 k6",
+  "new": "Ø35 m6",
+  "what": "Fit on Ø35 diameter changed from k6 to m6"
+ },
+ {
+  "old": "⌭ 0,01",
+  "new": null,
+  "what": "Cylindricity tolerance 0,01 on Ø35 removed"
+ },
+ {
+  "old": "35 ±0,1",
+  "new": "35 ±0,2",
+  "what": "Length tolerance on left journal widened from ±0,1 to ±0,2"
+ },
+ {
+  "old": "2. Centre holes permitted",
+  "new": "2. Centre holes permitted, see ISO 9013",
+  "what": "Note 2 changed: reference to ISO 9013 added"
+ }
+]

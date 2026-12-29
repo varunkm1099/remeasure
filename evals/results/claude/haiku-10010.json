@@ -1,0 +1,22 @@
+[
+ {
+  "old": "Ø35 k6",
+  "new": "Ø35 m6",
+  "what": "fit changed from k6 to m6 on Ø35 diameter"
+ },
+ {
+  "old": "⌭ 0,01 (geometric tolerance frame pointing to Ø35 k6)",
+  "new": null,
+  "what": "geometric tolerance 0,01 removed from Ø35 diameter"
+ },
+ {
+  "old": "35 ±0,1",
+  "new": "35 ±0,2",
+  "what": "general linear tolerance on 35 changed from ±0,1 to ±0,2"
+ },
+ {
+  "old": "2. Centre holes permitted",
+  "new": "2. Centre holes permitted, see ISO 9013",
+  "what": "note 2 extended with reference to ISO 9013"
+ }
+]

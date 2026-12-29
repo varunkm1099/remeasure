@@ -1,0 +1,12 @@
+[
+ {
+  "old": "4x Ø11 +0,2/0, position Ø0,2 | A | B | C",
+  "new": "4x Ø11 +0,2/0, position Ø0,2 | A | B",
+  "what": "Datum C removed from position tolerance of the 4x Ø11 holes"
+ },
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-fK",
+  "what": "General tolerance class changed from medium (m) to fine (f)"
+ }
+]

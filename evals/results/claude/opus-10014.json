@@ -1,0 +1,22 @@
+[
+ {
+  "old": "35 ±0.1",
+  "new": "35 ±0.05",
+  "what": "Length tolerance of left journal tightened"
+ },
+ {
+  "old": "◎ Ø0.03 A",
+  "new": "◎ Ø0.015 A",
+  "what": "Concentricity tolerance on right Ø25 journal tightened"
+ },
+ {
+  "old": "1x45°",
+  "new": null,
+  "what": "Chamfer callout on left shaft end removed"
+ },
+ {
+  "old": null,
+  "new": null,
+  "what": "Part geometry changed: left end chamfer drawn wider on B (approx. 1 mm to 1.3-1.5 mm, scaled from the image), with no dimension on B"
+ }
+]

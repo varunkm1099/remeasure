@@ -1,0 +1,22 @@
+[
+ {
+  "old": "35 ±0.1",
+  "new": "35 ±0.05",
+  "what": "Length tolerance of the Ø22 h6 journal tightened"
+ },
+ {
+  "old": "M8-6H",
+  "new": "M6x0.75-6H",
+  "what": "Thread in right end face changed in size and pitch"
+ },
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-cK",
+  "what": "General tolerance class changed from medium to coarse"
+ },
+ {
+  "old": null,
+  "new": null,
+  "what": "Small hole added on the Ø22 h6 journal, near the left end and above the centreline, with no dimension or callout"
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-fK",
+  "what": "General tolerance class changed from medium (m) to fine (f); tightens untoleranced dimensions such as Ø48, 18, 40"
+ }
+]

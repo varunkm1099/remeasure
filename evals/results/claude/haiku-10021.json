@@ -1,0 +1,12 @@
+[
+ {
+  "old": "2. Centre holes permitted",
+  "new": "2. Centre holes permitted (after coating)",
+  "what": "General note 2 extended: centre holes permitted only after coating"
+ },
+ {
+  "old": null,
+  "new": "16",
+  "what": "Dimension added for collar width (Ø44 flange), not dimensioned on A"
+ }
+]

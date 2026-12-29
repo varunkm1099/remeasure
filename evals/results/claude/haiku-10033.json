@@ -1,0 +1,27 @@
+[
+ {
+  "old": "8 +0,1 / 0 (slot width)",
+  "new": "5 +0,1 / 0 (slot width)",
+  "what": "Slot width changed 8 to 5; tolerance unchanged, slot geometry narrower"
+ },
+ {
+  "old": "5 ±0,05 (right-hand section dimension)",
+  "new": "8 ±0,05 (right-hand section dimension)",
+  "what": "Central recess depth changed 5 to 8; tolerance unchanged"
+ },
+ {
+  "old": "EN AW-6082 T6",
+  "new": "C45E",
+  "what": "Material changed; note 2 (anodised 10 µm) is still present and may not apply to steel"
+ },
+ {
+  "old": null,
+  "new": "4x R5",
+  "what": "Corner radius R5 callout added to plate outline; count is 4 corners"
+ },
+ {
+  "old": null,
+  "new": "Small unlabelled circle in plate, left of centre (no size shown)",
+  "what": "Small hole feature added; no diameter, tolerance or depth given"
+ }
+]

@@ -45,6 +45,7 @@ _FCF = re.compile(
     rf"^(?P<sym>[{''.join(GDT)}])\s*(?P<zone>S?Ø)?\s*(?P<tol>{_N})\s*(?P<mod>[MLEFP](?=\s|$|[|]))?"
     r"(?P<datums>(?:[\s|]*[A-Z](?:-[A-Z])?(?:\([MLEFP]\))?){0,3})[\s|]*$"
 )
+_DATE = re.compile(r"^(?:\d{4}-\d\d?-\d\d?|\d\d?[-./]\d\d?[-./]\d{2,4})$")
 _REF = re.compile(rf"^\(\s*{_COUNT}(?:Ø|R)?\s*{_N}\s*°?\s*\)$")
 _GENERAL = re.compile(r"(?:ISO|DIN)[\s-]*2768(?:\s*-\s*1)?\s*-?\s*(?P<cls>[fmcv])(?P<geo>[HKL])?\b")
 _STACK = re.compile(rf"^(?:[+-]\s*{_N}|0)\s*°?$")
@@ -53,7 +54,7 @@ _TITLE = re.compile(
     r"^(?:scale|ma(?:ß|ss)stab|sheet|blatt|date|datum|drawn|gezeichnet|gepr(?:üft|\.)|checked|approved|"
     r"material|werkstoff|title|benennung|rev(?:ision)?\.?|part no\.?|drawing no\.?|zeichnungs-?nr\.?|"
     r"mass|gewicht|general tolerances?|allgemeintoleranzen)\b",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -186,6 +187,8 @@ def fmt(value: D | None) -> str:
 def parse_spec(raw: str, general: str | None = None, boxed: bool = False) -> dict | None:
     """Requirement text -> fields of a Characteristic, or None if the text is not a requirement."""
     text = normalise(raw)
+    if _DATE.match(text):
+        return None  # would otherwise pass for a number with two deviations
     if _REF.match(text):
         return None  # a reference dimension in brackets is information, not a requirement
 
@@ -323,4 +326,4 @@ def read_sheet(pages: list[Page]) -> Sheet:
     return sheet
 
 
-__all__ = ["Characteristic", "Note", "Sheet", "read_sheet", "parse_spec", "normalise", "fmt"]
+__all__ = ["Characteristic", "Note", "Sheet", "fmt", "normalise", "parse_spec", "read_sheet"]

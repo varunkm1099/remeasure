@@ -1,0 +1,12 @@
+[
+ {
+  "old": "⌖ Ø0,2 | A | B | C",
+  "new": "⌖ Ø0,2 | A | B",
+  "what": "Position tolerance on 4x Ø11 hole: datum C removed from the feature control frame"
+ },
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-fK",
+  "what": "General tolerance class changed from medium to fine"
+ }
+]

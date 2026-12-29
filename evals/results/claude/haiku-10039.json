@@ -1,0 +1,12 @@
+[
+ {
+  "old": "Material: EN AW-6082 T6",
+  "new": "Material: EN AW-7075 T6",
+  "what": "material changed"
+ },
+ {
+  "old": "4x Ø6.6 H11 position tolerance: Ø0.2 | A | B | C",
+  "new": "4x Ø6.6 H11 position tolerance: Ø0.2 | A | B",
+  "what": "datum C removed from hole position tolerance"
+ }
+]

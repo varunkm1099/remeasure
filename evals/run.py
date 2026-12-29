@@ -14,7 +14,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from pathlib import Path
 
-from evals.generate import HELD_OUT_STYLE, Pair, Style, Truth, make_pair
+from evals.generate import ARIAL_STYLE, HELD_OUT_STYLE, Pair, Style, Truth, make_pair
 from remeasure.compare import CARRY, compare_pdfs
 from remeasure.extract import read_pdf
 from remeasure.parse import normalise
@@ -25,13 +25,15 @@ GEOMETRIC = {"nominal", "swap", "count", "geometry"}  # these redraw the part as
 
 SPLITS = {
     "dev": [
-        ("dev", range(0, 200), None, None),
+        ("dev", range(200), None, None),
         ("dev: dimensions drawn as lines", range(500, 540), None, "outline"),
     ],
     "test": [
-        ("test: known part families", range(10_000, 10_200), None, None),
-        ("test: unseen family and font", range(20_000, 20_200), "bracket", HELD_OUT_STYLE),
-        ("test: dimensions drawn as lines", range(30_000, 30_060), None, "outline"),
+        ("known", range(10_000, 10_200), None, None),
+        # The bracket was the first unseen family. It exposed a bug, so it no longer counts as unseen.
+        ("bracket", range(21_000, 21_100), "bracket", HELD_OUT_STYLE),
+        ("unseen", range(40_000, 40_200), "flange", ARIAL_STYLE),
+        ("lines", range(31_000, 31_100), None, "outline"),
     ],
 }
 

@@ -1,0 +1,17 @@
+[
+ {
+  "old": null,
+  "new": "Ø25 g6",
+  "what": "Diameter dimension with g6 fit added on left journal (datum A)"
+ },
+ {
+  "old": null,
+  "new": "2x R0.6",
+  "what": "Fillet radius callout added at shaft shoulder, 2 places"
+ },
+ {
+  "old": "◎ Ø0.03 A",
+  "new": "◎ Ø0.03 B",
+  "what": "Concentricity/coaxiality datum reference on right Ø25 journal changed from A to B"
+ }
+]

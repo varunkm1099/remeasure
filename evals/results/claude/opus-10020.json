@@ -1,0 +1,17 @@
+[
+ {
+  "old": "2x M6-6H",
+  "new": "2x M10x1-6H",
+  "what": "Thread size and pitch of the two tapped holes changed"
+ },
+ {
+  "old": "Ø35 H8",
+  "new": "Ø35 H7",
+  "what": "Bore fit tolerance tightened from H8 to H7"
+ },
+ {
+  "old": "Ø55 +0.05/-0.02",
+  "new": "Ø55 +0.025/-0.01",
+  "what": "Counterbore diameter tolerance tightened"
+ }
+]

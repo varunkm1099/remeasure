@@ -1,0 +1,17 @@
+[
+ {
+  "old": "4x Ø9 H11",
+  "new": "6x Ø9 H11",
+  "what": "Hole count increased from 4 to 6; two Ø9 holes added at the top and bottom on the vertical centreline of the plate"
+ },
+ {
+  "old": "⌖ Ø0.05 A B C",
+  "new": "⌖ Ø0.05 A B",
+  "what": "Datum C removed from the position tolerance of the Ø35 H8 bore"
+ },
+ {
+  "old": "ISO 2768-mK",
+  "new": "ISO 2768-cK",
+  "what": "General tolerance class changed from medium (m) to coarse (c)"
+ }
+]

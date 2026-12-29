@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 import pypdfium2 as pdfium
-import pypdfium2.raw as raw
+from pypdfium2 import raw
 
 from remeasure.visual import SCALE, Ink, find_regions
 

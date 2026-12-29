@@ -50,7 +50,7 @@ def assign(cost: np.ndarray) -> list[int]:
 
 def sheet_shifts(old, new, bin_size: float = 5.0, keep: int = 8) -> list[tuple[float, float]]:
     """Translations supported by callouts and notes with identical text, strongest first."""
-    texts = lambda items: Counter((_text(i), i.angle) for i in items)  # noqa: E731
+    texts = lambda items: Counter((_text(i), i.angle) for i in items)
     n_old, n_new = texts(old), texts(new)
     votes = []
     for a in old:
