@@ -40,7 +40,7 @@ export const T = {
     limits_list: [
       "Generated drawings are cleaner than real ones. Except for the NIST test, these numbers do not prove the same result on your drawings.",
       "Scans and outlined text are only checked visually. Values are not read, because a wrong reading that looks certain is worse than none.",
-      "The visual check can miss slivers a few pixels in size, such as one short stroke of a symbol.",
+      "The visual check can miss very small changes. On real NIST drawings it missed 26 of 147 tiny edits, for example single strokes of a symbol. A changed digit can be among them.",
       "Limits for angles without a tolerance and for hole fits K to P are not calculated; the entry says so.",
       "It prepares the decision. Your customer’s rules and your quality engineer decide what a partial first article inspection must contain.",
     ],
@@ -87,7 +87,7 @@ export const T = {
     limits_list: [
       "Erzeugte Zeichnungen sind sauberer als echte. Außer beim NIST-Test belegen die Zahlen nicht, dass Ihre Zeichnungen genauso gut abschneiden.",
       "Scans und in Linien umgewandelte Texte werden nur im Bild verglichen. Werte werden nicht gelesen, denn eine falsche Zahl, die sicher wirkt, ist schlimmer als keine.",
-      "Der Bildvergleich kann Reste von wenigen Pixeln übersehen, etwa einen einzelnen kurzen Strich eines Symbols.",
+      "Der Bildvergleich kann sehr kleine Änderungen übersehen. Auf echten NIST-Zeichnungen fehlten 26 von 147 winzigen Änderungen, zum Beispiel einzelne Striche eines Symbols. Auch eine geänderte Ziffer kann darunter sein.",
       "Für Winkel ohne Toleranz und für Bohrungspassungen K bis P werden keine Grenzen berechnet; das steht dann beim Eintrag.",
       "Das Werkzeug bereitet die Entscheidung vor. Was eine Teil-Erstmusterprüfung enthalten muss, legen Ihr Kunde und Ihre Qualitätssicherung fest.",
     ],

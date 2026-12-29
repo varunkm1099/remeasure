@@ -1,0 +1,93 @@
+{
+ "lines": {
+  "pairs": 100,
+  "changes": 198,
+  "exact": 0,
+  "region_only": 195,
+  "missed": 3,
+  "naive_missed": 198,
+  "pairs_with_miss": 3,
+  "naive_pairs_with_miss": 83,
+  "pairs_with_change": 83,
+  "false_items": 0,
+  "pairs_with_false_item": 0,
+  "false_regions": 90,
+  "quiet_pairs": 71,
+  "flagged_unreadable": 100,
+  "seconds": 6.62,
+  "by_kind": {
+   "add": {
+    "region": 16,
+    "n": 16,
+    "naive_missed": 16
+   },
+   "count": {
+    "region": 2,
+    "n": 2,
+    "naive_missed": 2
+   },
+   "datum": {
+    "region": 18,
+    "n": 18,
+    "naive_missed": 18
+   },
+   "fit": {
+    "region": 13,
+    "n": 13,
+    "naive_missed": 13
+   },
+   "gdt_value": {
+    "region": 13,
+    "n": 13,
+    "naive_missed": 13
+   },
+   "general": {
+    "region": 7,
+    "n": 7,
+    "naive_missed": 7
+   },
+   "geometry": {
+    "region": 14,
+    "n": 14,
+    "naive_missed": 14
+   },
+   "material": {
+    "region": 18,
+    "n": 18,
+    "naive_missed": 18
+   },
+   "nominal": {
+    "region": 7,
+    "n": 8,
+    "naive_missed": 8,
+    "missed": 1
+   },
+   "note": {
+    "region": 17,
+    "n": 17,
+    "naive_missed": 17
+   },
+   "remove": {
+    "region": 15,
+    "n": 15,
+    "naive_missed": 15
+   },
+   "swap": {
+    "region": 26,
+    "n": 26,
+    "naive_missed": 26
+   },
+   "thread": {
+    "region": 17,
+    "n": 17,
+    "naive_missed": 17
+   },
+   "tolerance": {
+    "region": 12,
+    "n": 14,
+    "naive_missed": 14,
+    "missed": 2
+   }
+  }
+ }
+}
